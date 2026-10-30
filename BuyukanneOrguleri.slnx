@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BuyukanneOrguleri.Api/BuyukanneOrguleri.Api.csproj" />
+  <Project Path="BuyukanneOrguleri.Web/BuyukanneOrguleri.Web.csproj" />
+</Solution>
