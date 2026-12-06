@@ -1,0 +1,131 @@
+@model BuyukanneOrguleri.Web.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">Siparişi Tamamla</h2>
+
+    <form asp-controller="Orders" asp-action="Checkout" method="post">
+
+        <div class="row g-4">
+
+            <!-- Teslimat Bilgileri -->
+            <div class="col-lg-7">
+
+                <div class="card border-0 shadow-sm p-4">
+
+                    <h4 class="mb-4">Teslimat Bilgileri</h4>
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+
+                        <input asp-for="FullName" class="form-control" placeholder="Adınız ve soyadınız" />
+
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhoneNumber" class="form-label"></label>
+
+                        <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="05XX XXX XX XX" />
+
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ShippingAddress" class="form-label"></label>
+
+                        <textarea asp-for="ShippingAddress" class="form-control" rows="5"
+                                  placeholder="Mahalle, sokak, bina, daire, ilçe ve il bilgilerinizi giriniz.">
+                        </textarea>
+
+                        <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Sipariş Özeti -->
+            <div class="col-lg-5">
+
+                <div class="card border-0 shadow-sm p-4">
+
+                    <h4 class="mb-4">Sipariş Özeti</h4>
+
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="d-flex align-items-center mb-3">
+
+                            <img src="@item.ImageUrl" alt="@item.Name" class="rounded me-3" style="width:75px;
+                            height:75px;
+                            object-fit:cover;" />
+
+                            <div class="flex-grow-1">
+
+                                <h6 class="mb-1">
+                                    @item.Name
+                                </h6>
+
+                                <small class="text-muted">
+                                    @item.Quantity adet x
+                                    @item.Price.ToString("N2") TL
+                                </small>
+
+                            </div>
+
+                            <strong>
+                                @item.TotalPrice.ToString("N2") TL
+                            </strong>
+
+                        </div>
+
+                        <hr />
+                    }
+
+                    <div class="d-flex justify-content-between mb-4">
+
+                        <h5>Toplam Tutar</h5>
+
+                        <h5>
+                            @Model.TotalAmount.ToString("N2") TL
+                        </h5>
+
+                    </div>
+
+                    <div class="alert alert-light border">
+                        Bu bir demo sipariş işlemidir.
+                        Gerçek ödeme alınmayacaktır.
+                    </div>
+
+                    <button type="submit" class="btn btn-brand w-100 py-3">
+
+                        Siparişi Onayla
+
+                    </button>
+
+                    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary w-100 mt-3">
+
+                        Sepete Geri Dön
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

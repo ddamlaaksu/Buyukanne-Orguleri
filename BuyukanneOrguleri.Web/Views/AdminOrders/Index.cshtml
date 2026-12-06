@@ -1,0 +1,263 @@
+@model List<BuyukanneOrguleri.Web.Models.OrderViewModel>
+
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2>Sipariş Yönetimi</h2>
+
+        <p class="text-muted">
+            Müşteri siparişlerini görüntüleyin ve durumlarını güncelleyin.
+        </p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Toplam Sipariş</p>
+                <h3>@Model.Count</h3>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Bekleyen</p>
+                <h3 class="text-warning">
+                    @Model.Count(o => o.Status == "Pending")
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Hazırlanan</p>
+                <h3 class="text-primary">
+                    @Model.Count(o => o.Status == "Preparing")
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Kargoda</p>
+                <h3 class="text-info">
+                    @Model.Count(o => o.Status == "Shipped")
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Teslim Edilen</p>
+                <h3 class="text-success">
+                    @Model.Count(o => o.Status == "Delivered")
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    @foreach (var order in Model)
+    {
+        var statusText = order.Status switch
+        {
+            "Pending" => "Beklemede",
+            "Preparing" => "Hazırlanıyor",
+            "Shipped" => "Kargoya Verildi",
+            "Delivered" => "Teslim Edildi",
+            _ => order.Status
+        };
+
+        var statusClass = order.Status switch
+        {
+            "Pending" => "bg-warning text-dark",
+            "Preparing" => "bg-primary",
+            "Shipped" => "bg-info text-dark",
+            "Delivered" => "bg-success",
+            _ => "bg-secondary"
+        };
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+                <strong>Sipariş #@order.Id</strong>
+
+                <span class="badge @statusClass">
+                    @statusText
+                </span>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row mb-4">
+
+                    <div class="col-md-6">
+
+                        <h5>Müşteri Bilgileri</h5>
+
+                        <p class="mb-2">
+                            <strong>Ad Soyad:</strong>
+                            @order.FullName
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Telefon:</strong>
+                            @order.PhoneNumber
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Teslimat Adresi:</strong>
+                            @order.ShippingAddress
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <h5>Sipariş Bilgileri</h5>
+
+                        <p class="mb-2">
+                            <strong>Sipariş Tarihi:</strong>
+                            @order.CreatedAt.ToString("dd.MM.yyyy HH:mm") UTC
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Toplam Tutar:</strong>
+                            @order.TotalAmount.ToString("N2") TL
+                        </p>
+
+                        <p class="text-muted">
+                            Demo sipariş — gerçek ödeme alınmamıştır.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <h5>Sipariş Edilen Ürünler</h5>
+
+                <div class="table-responsive mb-4">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Ürün Adı</th>
+                                <th>Adet</th>
+                                <th>Birim Fiyat</th>
+                                <th>Toplam</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in order.Items)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Quantity</td>
+                                    <td>
+                                        @item.UnitPrice.ToString("N2") TL
+                                    </td>
+                                    <td>
+                                        @item.TotalPrice.ToString("N2") TL
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <form asp-action="UpdateStatus" asp-route-id="@order.Id" method="post">
+
+                    <input type="hidden" name="Id" value="@order.Id" />
+
+                    <div class="row align-items-end g-3">
+
+                        <div class="col-md-6">
+
+                            <label for="status-@order.Id" class="form-label">
+                                Sipariş Durumu
+                            </label>
+
+                            <select id="status-@order.Id" name="Status" class="form-select">
+
+                                <option value="Pending" selected="@(order.Status == "Pending")">
+                                    Beklemede
+                                </option>
+
+                                <option value="Preparing" selected="@(order.Status == "Preparing")">
+                                    Hazırlanıyor
+                                </option>
+
+                                <option value="Shipped" selected="@(order.Status == "Shipped")">
+                                    Kargoya Verildi
+                                </option>
+
+                                <option value="Delivered" selected="@(order.Status == "Delivered")">
+                                    Teslim Edildi
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <button type="submit" class="btn btn-brand">
+                                Durumu Güncelle
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    }
+
+    @if (!Model.Any() && ViewBag.Error == null)
+    {
+        <div class="alert alert-info">
+            Henüz sipariş bulunmamaktadır.
+        </div>
+    }
+
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary mt-3">
+        Yönetici Paneline Dön
+    </a>
+
+</div>

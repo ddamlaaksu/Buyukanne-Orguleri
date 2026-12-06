@@ -1,0 +1,80 @@
+@model BuyukanneOrguleri.Web.Models.AdminCategoryFormViewModel
+
+@{
+    ViewData["Title"] = "Kategori Düzenle";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2>Kategori Düzenle</h2>
+        <p class="text-muted">
+            Kategori bilgilerini ve aktiflik durumunu güncelleyin.
+        </p>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Name" class="form-label"></label>
+
+                    <input asp-for="Name" class="form-control" />
+
+                    <span asp-validation-for="Name" class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Description" class="form-label"></label>
+
+                    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+
+                    <span asp-validation-for="Description" class="text-danger"></span>
+
+                </div>
+
+                <div class="form-check mb-4">
+
+                    <input asp-for="IsActive" class="form-check-input" />
+
+                    <label asp-for="IsActive" class="form-check-label"></label>
+
+                    <div class="form-text">
+                        Pasif kategoriler ve bu kategorilere bağlı
+                        ürünler müşteri ekranında görüntülenmez.
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-brand">
+                        Değişiklikleri Kaydet
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

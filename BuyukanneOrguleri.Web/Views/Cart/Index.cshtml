@@ -1,0 +1,144 @@
+@model List<BuyukanneOrguleri.Web.Models.CartItemViewModel>
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">Sepetim</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <h4>Sepetiniz şu anda boş.</h4>
+
+            <p>Sevgiyle örülen çiçeklerimizi keşfedin.</p>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                Alışverişe Başla
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Fiyat</th>
+                        <th>Adet</th>
+                        <th>Toplam</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.ImageUrl" alt="@item.Name" class="rounded me-3"
+                                     style="width: 80px; height: 80px; object-fit: cover;" />
+
+                                @item.Name
+                            </td>
+
+                            <td>@item.Price.ToString("N2") TL</td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <form asp-controller="Cart" asp-action="Decrease" method="post">
+
+                                        <input type="hidden" name="id" value="@item.ProductId" />
+
+                                        <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                            −
+                                        </button>
+                                    </form>
+
+                                    <span class="fw-bold">
+                                        @item.Quantity
+                                    </span>
+
+                                    <form asp-controller="Cart" asp-action="Add" method="post">
+
+                                        <input type="hidden" name="id" value="@item.ProductId" />
+
+                                        <button type="submit" class="btn btn-outline-success btn-sm">
+                                            +
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                            <td>@item.TotalPrice.ToString("N2") TL</td>
+
+                            <td>
+                                <form asp-controller="Cart" asp-action="Remove" method="post">
+
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+
+                                    <button type="submit" class="btn btn-outline-danger">
+                                        Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-end mt-4">
+            <h4>
+                Genel Toplam:
+                @Model.Sum(x => x.TotalPrice).ToString("N2") TL
+            </h4>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4">
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+
+                Alışverişe Devam Et
+
+            </a>
+
+            @if (User.Identity?.IsAuthenticated != true)
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-brand px-4 py-2">
+
+                    Sipariş Vermek İçin Giriş Yap
+
+                </a>
+            }
+            else if (User.IsInRole("Customer"))
+            {
+                <a asp-controller="Orders" asp-action="Checkout" class="btn btn-brand px-4 py-2">
+
+                    Siparişi Tamamla
+
+                </a>
+            }
+            else
+            {
+                <span class="text-muted">
+                    Sipariş vermek için müşteri hesabı kullanınız.
+                </span>
+            }
+
+        </div>
+    }
+
+</div>

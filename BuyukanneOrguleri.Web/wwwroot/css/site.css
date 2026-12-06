@@ -1,5 +1,17 @@
+:root {
+  --cream: #fffaf5;
+  --pink: #d98fa3;
+  --dark-pink: #b96f85;
+  --soft-pink: #f9e8ed;
+  --green: #7d9277;
+  --text: #51443f;
+  --muted: #8b7d76;
+}
+
 html {
   font-size: 14px;
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 @media (min-width: 768px) {
@@ -8,24 +20,127 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+  color: var(--dark-pink);
+  text-decoration: none;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+a:hover {
+  color: var(--pink);
+}
+
+.brand-name {
+  color: var(--dark-pink);
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.brand-name:hover {
+  color: var(--pink);
+}
+
+.brand-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  margin-right: 10px;
+}
+
+.brand-flower {
+  color: var(--green);
+  font-size: 1.7rem;
+  margin-right: 5px;
+}
+
+.navbar .nav-link {
+  color: var(--text);
+  font-weight: 500;
+  margin: 0 6px;
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+  color: var(--dark-pink);
+}
+
+.btn-brand {
+  background-color: var(--pink);
+  border: 1px solid var(--pink);
+  border-radius: 25px;
+  color: white;
+  padding: 10px 22px;
+  transition: all 0.2s ease;
+}
+
+.btn-brand:hover {
+  background-color: var(--dark-pink);
+  border-color: var(--dark-pink);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.site-footer {
+  background-color: var(--soft-pink);
+  color: var(--text);
+}
+
+.footer-brand {
+  color: var(--dark-pink);
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.site-footer p {
+  color: var(--muted);
+}
+
+.site-footer small {
+  color: var(--muted);
+}
+
+.card {
+  background-color: #fff;
+  border: 1px solid #f1e3df;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(120, 80, 80, 0.12) !important;
+}
+
+.card-img-top {
+  background-color: var(--soft-pink);
+}
+
+.card-title {
+  color: var(--dark-pink);
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+
+.card .fw-bold {
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+.card .btn {
+  border-radius: 20px;
+}
+
+::selection {
+  background-color: var(--soft-pink);
+  color: var(--text);
 }

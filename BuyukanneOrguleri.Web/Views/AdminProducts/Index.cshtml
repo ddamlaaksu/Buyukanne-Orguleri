@@ -1,0 +1,186 @@
+@model List<BuyukanneOrguleri.Web.Models.AdminProductViewModel>
+
+@{
+    ViewData["Title"] = "Ürün Yönetimi";
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>🌸 Ürün Yönetimi</h2>
+            <p class="text-muted">
+                Mağazanızdaki ürünleri görüntüleyin ve yönetin.
+            </p>
+        </div>
+
+        <a asp-controller="AdminProducts" asp-action="Create" class="btn btn-brand">
+            + Yeni Ürün Ekle
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted">Toplam Ürün</p>
+                <h3>@Model.Count</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted">Aktif Ürün</p>
+                <h3 class="text-success">
+                    @Model.Count(p => p.IsActive)
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 p-4">
+                <p class="text-muted">Pasif Ürün</p>
+                <h3 class="text-secondary">
+                    @Model.Count(p => !p.IsActive)
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Kategori</th>
+                        <th>Fiyat</th>
+                        <th>Stok</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+
+                            <td>@product.Id</td>
+
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl" alt="@product.Name"
+                                         style="width:65px;height:65px;object-fit:cover;border-radius:10px;" />
+                                }
+                                else
+                                {
+                                    <span>🌸</span>
+                                }
+                            </td>
+
+                            <td>
+                                <strong>@product.Name</strong>
+                            </td>
+
+                            <td>@product.CategoryName</td>
+
+                            <td>@product.Price.ToString("N2") TL</td>
+
+                            <td>@product.Stock adet</td>
+
+                            <td>
+                                @if (product.IsActive)
+                                {
+                                    <span class="badge bg-success">
+                                        Satışta
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Pasif
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-2">
+
+                                    <a asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Düzenle
+                                    </a>
+
+                                    @if (product.IsActive)
+                                    {
+                                        <form asp-controller="AdminProducts" asp-action="Delete" asp-route-id="@product.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Bu ürünü satıştan kaldırmak istediğinize emin misiniz?');">
+
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                Satıştan Kaldır
+                                            </button>
+
+                                        </form>
+                                    }
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4">
+                                Henüz görüntülenecek ürün bulunmuyor.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary mt-4">
+        ← Yönetim Paneline Dön
+    </a>
+
+</div>

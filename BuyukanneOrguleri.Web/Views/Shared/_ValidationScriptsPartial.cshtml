@@ -1,2 +1,72 @@
 ﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    (function ($) {
+
+        var originalNumber = $.validator.methods.number;
+        var originalRange = $.validator.methods.range;
+
+        function isProductPrice(element) {
+            return element.name === "Price";
+        }
+
+        function isTurkishPrice(value) {
+            return /^[0-9]+(,[0-9]{1,2})?$/.test(value.trim());
+        }
+
+        $.validator.methods.number = function (value, element) {
+
+            if (!isProductPrice(element)) {
+                return originalNumber.call(this, value, element);
+            }
+
+            return this.optional(element) || isTurkishPrice(value);
+        };
+
+        $.validator.methods.range = function (value, element, param) {
+
+            if (!isProductPrice(element)) {
+                return originalRange.call(this, value, element, param);
+            }
+
+            if (this.optional(element)) {
+                return true;
+            }
+
+            if (!isTurkishPrice(value)) {
+                return false;
+            }
+
+            var number = Number(value.trim().replace(",", "."));
+
+            return number >= Number(param[0]) &&
+                number <= Number(param[1]);
+        };
+
+        $(function () {
+
+            $("input[name='Price']").each(function () {
+
+                $(this).attr(
+                    "data-val-number",
+                    "Geçerli bir fiyat giriniz. Örnek: 950,50"
+                );
+
+                var validator = $(this.form).data("validator");
+
+                if (validator) {
+                    validator.settings.messages[this.name] =
+                        validator.settings.messages[this.name] || {};
+
+                    validator.settings.messages[this.name].number =
+                        "Geçerli bir fiyat giriniz. Örnek: 950,50";
+                }
+
+            });
+
+        });
+
+    })(jQuery);
+</script>

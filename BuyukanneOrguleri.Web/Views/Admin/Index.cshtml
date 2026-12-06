@@ -1,0 +1,138 @@
+@model BuyukanneOrguleri.Web.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Yönetici Paneli";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+        <h2>Yönetici Paneli</h2>
+
+        <p class="text-muted">
+            Hoş geldiniz, @User.Identity?.Name
+        </p>
+
+        <p>
+            Büyükanne Örgüleri mağazanızı buradan yönetebilirsiniz.
+        </p>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Toplam Ürün</p>
+
+                <h3>
+                    @(ViewBag.Error != null ? "—" : Model.TotalProducts.ToString())
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Toplam Kategori</p>
+
+                <h3>
+                    @(ViewBag.Error != null ? "—" : Model.TotalCategories.ToString())
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Toplam Sipariş</p>
+
+                <h3>
+                    @(ViewBag.Error != null ? "—" : Model.TotalOrders.ToString())
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3 h-100">
+                <p class="text-muted mb-1">Demo Sipariş Tutarı</p>
+
+                <h3>
+                    @(ViewBag.Error != null ? "—" : Model.TotalOrderAmount.ToString("N2") + " TL")
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <h4>Ürün Yönetimi</h4>
+
+                    <p class="text-muted">
+                        Ürün ekleyin, düzenleyin, fiyat ve stok
+                        bilgilerini güncelleyin.
+                    </p>
+
+                    <a asp-controller="AdminProducts" asp-action="Index" class="btn btn-brand">
+                        Ürünleri Yönet
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <h4>Kategori Yönetimi</h4>
+
+                    <p class="text-muted">
+                        Kategori ekleyin, düzenleyin ve
+                        aktiflik durumlarını yönetin.
+                    </p>
+
+                    <a asp-controller="AdminCategories" asp-action="Index" class="btn btn-brand">
+                        Kategorileri Yönet
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+
+                    <h4>Sipariş Yönetimi</h4>
+
+                    <p class="text-muted">
+                        Müşteri siparişlerini görüntüleyin
+                        ve sipariş durumlarını güncelleyin.
+                    </p>
+
+                    <a asp-controller="AdminOrders" asp-action="Index" class="btn btn-brand">
+                        Siparişleri Yönet
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 text-muted small">
+        Sipariş tutarları demo işlemlerine aittir.
+        Gerçek ödeme veya tahsilat bilgisi içermez.
+    </div>
+
+</div>

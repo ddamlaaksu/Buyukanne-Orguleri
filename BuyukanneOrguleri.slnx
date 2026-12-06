@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="BuyukanneOrguleri.Api/BuyukanneOrguleri.Api.csproj" />
+  <Project Path="BuyukanneOrguleri.Business/BuyukanneOrguleri.Business.csproj" />
+  <Project Path="BuyukanneOrguleri.Core/BuyukanneOrguleri.Core.csproj" />
+  <Project Path="BuyukanneOrguleri.Data/BuyukanneOrguleri.Data.csproj" />
   <Project Path="BuyukanneOrguleri.Web/BuyukanneOrguleri.Web.csproj" />
 </Solution>

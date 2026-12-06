@@ -1,0 +1,172 @@
+@model List<BuyukanneOrguleri.Web.Models.OrderViewModel>
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">Siparişlerim</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+    else if (Model.Count == 0)
+    {
+        <div class="text-center py-5">
+
+            <h4>Henüz siparişiniz bulunmuyor.</h4>
+
+            <p>Sevgiyle örülen çiçeklerimizi keşfedin.</p>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-brand">
+
+                Alışverişe Başla
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            var statusText = order.Status switch
+            {
+                "Pending" => "Sipariş Alındı",
+                "Preparing" => "Hazırlanıyor",
+                "Shipped" => "Kargoya Verildi",
+                "Delivered" => "Teslim Edildi",
+                _ => order.Status
+            };
+
+            var statusClass = order.Status switch
+            {
+                "Pending" => "bg-warning text-dark",
+                "Preparing" => "bg-info text-dark",
+                "Shipped" => "bg-primary",
+                "Delivered" => "bg-success",
+                _ => "bg-secondary"
+            };
+
+            <div class="card border-0 shadow-sm mb-4">
+
+                <div class="card-header bg-white p-4">
+
+                    <div class="d-flex flex-wrap
+                        justify-content-between
+                        align-items-center gap-3">
+
+                        <div>
+                            <h5 class="mb-1">
+                                Sipariş #@order.Id
+                            </h5>
+
+                            <small class="text-muted">
+                                @order.CreatedAt.ToString("dd.MM.yyyy HH:mm") UTC
+                            </small>
+                        </div>
+
+                        <span class="badge @statusClass p-2">
+                            @statusText
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Ürün</th>
+                                    <th>Adet</th>
+                                    <th>Birim Fiyat</th>
+                                    <th>Toplam</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var item in order.Items)
+                                {
+                                    <tr>
+                                        <td>@item.ProductName</td>
+
+                                        <td>@item.Quantity</td>
+
+                                        <td>
+                                            @item.UnitPrice.ToString("N2") TL
+                                        </td>
+
+                                        <td>
+                                            @item.TotalPrice.ToString("N2") TL
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="row mt-4">
+
+                        <div class="col-md-8">
+
+                            <h6>Teslimat Bilgileri</h6>
+
+                            <p class="mb-1">
+                                @order.FullName
+                            </p>
+
+                            <p class="mb-1">
+                                @order.PhoneNumber
+                            </p>
+
+                            <p class="text-muted">
+                                @order.ShippingAddress
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-4 text-md-end">
+
+                            <h6>Toplam Tutar</h6>
+
+                            <h4>
+                                @order.TotalAmount.ToString("N2") TL
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+
+            Alışverişe Devam Et
+
+        </a>
+    }
+
+</div>
