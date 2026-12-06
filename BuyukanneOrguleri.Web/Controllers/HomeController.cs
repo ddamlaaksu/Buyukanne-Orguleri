@@ -1,4 +1,3 @@
-
 using System.Diagnostics;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +14,7 @@ public class HomeController : Controller
         _httpClientFactory = httpClientFactory;
     }
 
+    // Ana sayfa
     public async Task<IActionResult> Index()
     {
         var client = _httpClientFactory.CreateClient("Api");
@@ -49,6 +49,13 @@ public class HomeController : Controller
         return View(product);
     }
 
+    // Hakkımızda sayfası
+    public IActionResult About()
+    {
+        return View();
+    }
+
+    // Gizlilik politikası
     public IActionResult Privacy()
     {
         return View();

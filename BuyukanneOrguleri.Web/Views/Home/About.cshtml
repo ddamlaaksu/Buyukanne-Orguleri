@@ -1,0 +1,230 @@
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<style>
+    .about-page {
+        color: #65483e;
+        padding: 40px 0 60px;
+    }
+
+    .about-hero {
+        background: #fbf6ef;
+        border-radius: 24px;
+        padding: 65px 25px;
+        text-align: center;
+    }
+
+    .about-eyebrow {
+        font-size: 13px;
+        letter-spacing: 4px;
+        color: #a66f76;
+        font-weight: 600;
+    }
+
+    .about-hero h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(32px, 5vw, 52px);
+        margin: 20px 0;
+    }
+
+    .about-slogan {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 20px;
+        color: #947461;
+    }
+
+    .about-story {
+        max-width: 850px;
+        margin: 60px auto;
+        text-align: center;
+        line-height: 1.9;
+    }
+
+    .about-story h2 {
+        font-family: Georgia, serif;
+        margin-bottom: 25px;
+    }
+
+    .about-story p {
+        color: #765f53;
+        font-size: 17px;
+    }
+
+    .about-value {
+        background: #fbf6ef;
+        border: 1px solid #eaded3;
+        border-radius: 20px;
+        padding: 35px 20px;
+        text-align: center;
+        height: 100%;
+    }
+
+    .about-icon {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+
+    .about-value h3 {
+        font-family: Georgia, serif;
+        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .about-value p {
+        color: #765f53;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    .about-quote {
+        background: #f0e3df;
+        border-radius: 24px;
+        text-align: center;
+        padding: 45px 25px;
+        margin-top: 55px;
+    }
+
+    .about-quote h2 {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .about-quote p {
+        color: #765f53;
+        margin-bottom: 25px;
+    }
+
+    .about-button {
+        display: inline-block;
+        background: #a66f76;
+        color: white;
+        padding: 13px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: background 0.3s;
+    }
+
+    .about-button:hover {
+        background: #89565d;
+        color: white;
+    }
+</style>
+
+<div class="container about-page">
+
+    <section class="about-hero">
+
+        <span class="about-eyebrow">
+            BÜYÜKANNE ÖRGÜLERİ
+        </span>
+
+        <h1>Her İlmeğin Bir Hikâyesi Var</h1>
+
+        <p class="about-slogan">
+            Sevgiyle örüldü, hiç solmasın diye.
+        </p>
+
+    </section>
+
+    <section class="about-story">
+
+        <h2>Bizim Hikâyemiz</h2>
+
+        <p>
+            Büyükanne Örgüleri, babaannemin sevgiyle ördüğü
+            çiçeklerden ilham alan, el emeğini ve aile
+            sıcaklığını bir araya getiren bir hayalle doğdu.
+        </p>
+
+        <p>
+            Her çiçeğimiz, sabırla ve özenle atılan
+            ilmeklerden oluşuyor. Bizim için örgü çiçekler
+            yalnızca bir dekorasyon ürünü değil; sevginin,
+            emeğin ve güzel anıların kalıcı bir simgesi.
+        </p>
+
+        <p>
+            Geleneksel el sanatlarını modern tasarımlarla
+            buluşturarak sevdiklerinize anlamlı hediyeler
+            sunmayı amaçlıyoruz. Çünkü bazı güzelliklerin
+            hiç solmamasını istiyoruz.
+        </p>
+
+    </section>
+
+    <section class="row g-4">
+
+        <div class="col-12 col-md-4">
+
+            <div class="about-value">
+
+                <div class="about-icon">🧶</div>
+
+                <h3>El Emeği</h3>
+
+                <p>
+                    Her ürünümüz sabır, özen ve sevgiyle
+                    atılan ilmeklerden oluşur.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="about-value">
+
+                <div class="about-icon">🌷</div>
+
+                <h3>Solmayan Çiçekler</h3>
+
+                <p>
+                    Güzelliğini koruyan örgü çiçeklerimizle
+                    anılarınızı uzun yıllar yaşatın.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+            <div class="about-value">
+
+                <div class="about-icon">🎁</div>
+
+                <h3>Anlamlı Hediyeler</h3>
+
+                <p>
+                    Sevdiklerinize sıradan bir hediyeden
+                    daha fazlasını, el emeğiyle hazırlanan
+                    özel bir hatırayı armağan edin.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="about-quote">
+
+        <h2>Çiçekler solar, hatıralar kalır.</h2>
+
+        <p>
+            Sevginizi hiç solmayacak bir çiçekle anlatın.
+        </p>
+
+        <a asp-controller="Home" asp-action="Index" class="about-button">
+
+            Ürünlerimizi Keşfedin
+
+        </a>
+
+    </section>
+
+</div>
