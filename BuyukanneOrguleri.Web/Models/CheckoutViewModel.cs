@@ -1,4 +1,6 @@
+
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace BuyukanneOrguleri.Web.Models;
 
@@ -20,6 +22,21 @@ public class CheckoutViewModel
     [Display(Name = "Teslimat Adresi")]
     public string ShippingAddress { get; set; } = string.Empty;
 
+    // Demo ödeme bilgileri
+
+    [Required(ErrorMessage = "Ödeme yöntemi seçiniz.")]
+    [RegularExpression("^DemoCard$")]
+    [Display(Name = "Ödeme Yöntemi")]
+    public string PaymentMethod { get; set; } = "DemoCard";
+
+    [Required(ErrorMessage = "Demo ödemeyi onaylayınız.")]
+    [RegularExpression("^TEST$", ErrorMessage = "Demo ödemeyi onaylayınız.")]
+    [Display(Name = "Demo Ödeme Onayı")]
+    public string DemoPaymentConfirmation { get; set; } = string.Empty;
+
+    // Sepet bilgileri
+
+    [BindNever]
     public List<CartItemViewModel> CartItems { get; set; }
         = new List<CartItemViewModel>();
 

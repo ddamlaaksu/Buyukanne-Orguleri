@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
 using BuyukanneOrguleri.Web.ModelBinders;
 
 namespace BuyukanneOrguleri.Web.Models
@@ -32,8 +33,11 @@ namespace BuyukanneOrguleri.Web.Models
         public int Stock { get; set; }
 
         [StringLength(500)]
-        [Display(Name = "Ürün Görseli")]
+        [Display(Name = "Mevcut Ürün Görseli")]
         public string? ImageUrl { get; set; }
+
+        [Display(Name = "Ürün Fotoğrafı Yükle")]
+        public IFormFile? ImageFile { get; set; }
 
         [Range(1, int.MaxValue,
             ErrorMessage = "Lütfen bir kategori seçiniz.")]

@@ -12,8 +12,9 @@
 
         <div class="row g-4">
 
-            <!-- Teslimat Bilgileri -->
             <div class="col-lg-7">
+
+                <!-- Teslimat Bilgileri -->
 
                 <div class="card border-0 shadow-sm p-4">
 
@@ -50,9 +51,93 @@
 
                 </div>
 
+                <!-- Ödeme Bilgileri -->
+
+                <div class="card border-0 shadow-sm p-4 mt-4">
+
+                    <h4 class="mb-4">Ödeme Bilgileri</h4>
+
+                    <div class="alert alert-warning">
+                        Bu ödeme ekranı eğitim amaçlıdır.
+                        Gerçek kart bilgilerinizi girmeyiniz.
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="PaymentMethod" class="form-label"></label>
+
+                        <select asp-for="PaymentMethod" class="form-select">
+
+                            <option value="DemoCard">
+                                Kredi / Banka Kartı (Demo)
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Kart Üzerindeki İsim</label>
+
+                        <input type="text" class="form-control" value="DEMO KULLANICI" readonly />
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Test Kart Numarası</label>
+
+                        <input type="text" class="form-control" value="4242 4242 4242 4242" readonly />
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-6 mb-3">
+
+                            <label class="form-label">Son Kullanma Tarihi</label>
+
+                            <input type="text" class="form-control" value="12/29" readonly />
+
+                        </div>
+
+                        <div class="col-6 mb-3">
+
+                            <label class="form-label">CVV</label>
+
+                            <input type="text" class="form-control" value="123" readonly />
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="DemoPaymentConfirmation" class="form-label"></label>
+
+                        <select asp-for="DemoPaymentConfirmation" class="form-select">
+
+                            <option value="">Seçiniz</option>
+
+                            <option value="TEST">
+                                Demo ödemeyi onaylıyorum
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="DemoPaymentConfirmation" class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
             </div>
 
             <!-- Sipariş Özeti -->
+
             <div class="col-lg-5">
 
                 <div class="card border-0 shadow-sm p-4">
@@ -63,9 +148,8 @@
                     {
                         <div class="d-flex align-items-center mb-3">
 
-                            <img src="@item.ImageUrl" alt="@item.Name" class="rounded me-3" style="width:75px;
-                            height:75px;
-                            object-fit:cover;" />
+                            <img src="@item.ImageUrl" alt="@item.Name" class="rounded me-3"
+                                 style="width:75px; height:75px; object-fit:contain;" />
 
                             <div class="flex-grow-1">
 
@@ -100,13 +184,15 @@
                     </div>
 
                     <div class="alert alert-light border">
-                        Bu bir demo sipariş işlemidir.
-                        Gerçek ödeme alınmayacaktır.
+
+                        Bu bir demo ödeme işlemidir.
+                        Gerçek para çekilmeyecektir.
+
                     </div>
 
                     <button type="submit" class="btn btn-brand w-100 py-3">
 
-                        Siparişi Onayla
+                        Ödemeyi Tamamla ve Sipariş Ver
 
                     </button>
 

@@ -1,9 +1,11 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using BuyukanneOrguleri.Data.Context;
 using BuyukanneOrguleri.Api.Dtos;
 using BuyukanneOrguleri.Core.Entities;
+using BuyukanneOrguleri.Core.Interfaces;
 
 namespace BuyukanneOrguleri.Api.Controllers
 {
@@ -12,10 +14,17 @@ namespace BuyukanneOrguleri.Api.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly BuyukanneDbContext _context;
+        private readonly IGenericRepository<Product> _productRepository;
+        private readonly IGenericRepository<Category> _categoryRepository;
 
-        public ProductsController(BuyukanneDbContext context)
+        public ProductsController(
+            BuyukanneDbContext context,
+            IGenericRepository<Product> productRepository,
+            IGenericRepository<Category> categoryRepository)
         {
             _context = context;
+            _productRepository = productRepository;
+            _categoryRepository = categoryRepository;
         }
 
         // Müşteriler için aktif ürünleri listeleme
@@ -140,11 +149,10 @@ namespace BuyukanneOrguleri.Api.Controllers
         public async Task<IActionResult> CreateProduct(
             [FromBody] ProductFormDto dto)
         {
-            var categoryExists = await _context.Categories
-                .AnyAsync(c => c.Id == dto.CategoryId &&
-                               c.IsActive);
+            var category = await _categoryRepository
+                .GetByIdAsync(dto.CategoryId);
 
-            if (!categoryExists)
+            if (category == null || !category.IsActive)
             {
                 return BadRequest(new
                 {
@@ -164,9 +172,9 @@ namespace BuyukanneOrguleri.Api.Controllers
                 CreatedAt = DateTime.UtcNow
             };
 
-            _context.Products.Add(product);
+            await _productRepository.AddAsync(product);
 
-            await _context.SaveChangesAsync();
+            await _productRepository.SaveChangesAsync();
 
             return CreatedAtAction(
                 nameof(GetAdminProductById),
@@ -185,8 +193,8 @@ namespace BuyukanneOrguleri.Api.Controllers
             int id,
             [FromBody] ProductFormDto dto)
         {
-            var product = await _context.Products
-                .FindAsync(id);
+            var product = await _productRepository
+                .GetByIdAsync(id);
 
             if (product == null)
             {
@@ -196,11 +204,10 @@ namespace BuyukanneOrguleri.Api.Controllers
                 });
             }
 
-            var categoryExists = await _context.Categories
-                .AnyAsync(c => c.Id == dto.CategoryId &&
-                               c.IsActive);
+            var category = await _categoryRepository
+                .GetByIdAsync(dto.CategoryId);
 
-            if (!categoryExists)
+            if (category == null || !category.IsActive)
             {
                 return BadRequest(new
                 {
@@ -216,7 +223,7 @@ namespace BuyukanneOrguleri.Api.Controllers
             product.CategoryId = dto.CategoryId;
             product.IsActive = dto.IsActive;
 
-            await _context.SaveChangesAsync();
+            await _productRepository.SaveChangesAsync();
 
             return Ok(new
             {
@@ -229,8 +236,8 @@ namespace BuyukanneOrguleri.Api.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
-            var product = await _context.Products
-                .FindAsync(id);
+            var product = await _productRepository
+                .GetByIdAsync(id);
 
             if (product == null)
             {
@@ -242,7 +249,7 @@ namespace BuyukanneOrguleri.Api.Controllers
 
             product.IsActive = false;
 
-            await _context.SaveChangesAsync();
+            await _productRepository.SaveChangesAsync();
 
             return Ok(new
             {

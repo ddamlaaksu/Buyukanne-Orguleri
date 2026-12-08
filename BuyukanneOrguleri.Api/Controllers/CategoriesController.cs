@@ -1,8 +1,10 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using BuyukanneOrguleri.Data.Context;
 using BuyukanneOrguleri.Core.Entities;
+using BuyukanneOrguleri.Core.Interfaces;
 using BuyukanneOrguleri.Api.Dtos;
 
 namespace BuyukanneOrguleri.Api.Controllers
@@ -12,18 +14,23 @@ namespace BuyukanneOrguleri.Api.Controllers
     public class CategoriesController : ControllerBase
     {
         private readonly BuyukanneDbContext _context;
+        private readonly IGenericRepository<Category> _categoryRepository;
 
-        public CategoriesController(BuyukanneDbContext context)
+        public CategoriesController(
+            BuyukanneDbContext context,
+            IGenericRepository<Category> categoryRepository)
         {
             _context = context;
+            _categoryRepository = categoryRepository;
         }
 
         // Aktif kategorileri listeleme
         [HttpGet]
         public async Task<IActionResult> GetAllCategories()
         {
-            var categories = await _context.Categories
-                .AsNoTracking()
+            var categories = await _categoryRepository.GetAllAsync();
+
+            var result = categories
                 .Where(c => c.IsActive)
                 .Select(c => new
                 {
@@ -32,9 +39,9 @@ namespace BuyukanneOrguleri.Api.Controllers
                     c.Description,
                     c.IsActive
                 })
-                .ToListAsync();
+                .ToList();
 
-            return Ok(categories);
+            return Ok(result);
         }
 
         // Yönetici için tüm kategorileri listeleme
@@ -113,9 +120,9 @@ namespace BuyukanneOrguleri.Api.Controllers
                 IsActive = dto.IsActive
             };
 
-            _context.Categories.Add(category);
+            await _categoryRepository.AddAsync(category);
 
-            await _context.SaveChangesAsync();
+            await _categoryRepository.SaveChangesAsync();
 
             return CreatedAtAction(
                 nameof(GetAdminCategoryById),
@@ -133,7 +140,7 @@ namespace BuyukanneOrguleri.Api.Controllers
         public async Task<IActionResult> UpdateCategory(
             int id, [FromBody] CategoryFormDto dto)
         {
-            var category = await _context.Categories.FindAsync(id);
+            var category = await _categoryRepository.GetByIdAsync(id);
 
             if (category == null)
             {
@@ -162,7 +169,9 @@ namespace BuyukanneOrguleri.Api.Controllers
             category.Description = dto.Description?.Trim();
             category.IsActive = dto.IsActive;
 
-            await _context.SaveChangesAsync();
+            _categoryRepository.Update(category);
+
+            await _categoryRepository.SaveChangesAsync();
 
             return Ok(new
             {
@@ -175,7 +184,7 @@ namespace BuyukanneOrguleri.Api.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteCategory(int id)
         {
-            var category = await _context.Categories.FindAsync(id);
+            var category = await _categoryRepository.GetByIdAsync(id);
 
             if (category == null)
             {
@@ -187,7 +196,9 @@ namespace BuyukanneOrguleri.Api.Controllers
 
             category.IsActive = false;
 
-            await _context.SaveChangesAsync();
+            _categoryRepository.Update(category);
+
+            await _categoryRepository.SaveChangesAsync();
 
             return Ok(new
             {

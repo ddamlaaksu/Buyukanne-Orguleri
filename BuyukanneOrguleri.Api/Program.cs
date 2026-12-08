@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using BuyukanneOrguleri.Data.Context;
 using BuyukanneOrguleri.Business.Services;
+using BuyukanneOrguleri.Core.Interfaces;
+using BuyukanneOrguleri.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +22,11 @@ builder.Services.AddDbContext<BuyukanneDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
+
+// Generic Repository servisi
+builder.Services.AddScoped(
+    typeof(IGenericRepository<>),
+    typeof(GenericRepository<>));
 
 // Business servisleri
 builder.Services.AddScoped<IOrderService, OrderService>();

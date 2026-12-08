@@ -22,7 +22,7 @@
 
             <div class="card border-0 shadow-sm p-4">
 
-                <form asp-controller="AdminProducts" asp-action="Create" method="post">
+                <form asp-controller="AdminProducts" asp-action="Create" method="post" enctype="multipart/form-data">
 
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-3">
                     </div>
@@ -42,8 +42,7 @@
                         <label asp-for="Description" class="form-label"></label>
 
                         <textarea asp-for="Description" class="form-control" rows="4"
-                                  placeholder="Ürün hakkında bilgi yazınız.">
-                        </textarea>
+                                  placeholder="Ürün hakkında bilgi yazınız."></textarea>
 
                         <span asp-validation-for="Description" class="text-danger"></span>
 
@@ -89,17 +88,48 @@
 
                     </div>
 
-                    <div class="mb-3">
+                    <!-- Ürün fotoğrafı yükleme alanı -->
 
-                        <label asp-for="ImageUrl" class="form-label"></label>
+                    <div class="mb-4">
 
-                        <input asp-for="ImageUrl" class="form-control" placeholder="/images/products/urun.jpg" />
+                        <label asp-for="ImageFile" class="form-label"></label>
 
-                        <small class="text-muted">
-                            Ürün görselinin dosya yolunu giriniz.
-                        </small>
+                        <div class="border rounded-3 p-4 text-center" style="background-color: #fffaf5;
+                            border-color: #d98fa3 !important;">
 
-                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <div id="imagePlaceholder" class="mb-3">
+
+                                <div style="font-size: 45px;">
+                                    📷
+                                </div>
+
+                                <p class="text-muted mb-2">
+                                    Ürününüzün fotoğrafını seçin.
+                                </p>
+
+                            </div>
+
+                            <img id="imagePreview" alt="Ürün fotoğrafı ön izlemesi" class="rounded-3 mb-3" style="display: none;
+                            width: 220px;
+                            height: 280px;
+                            max-width: 100%;
+                            object-fit: contain;
+                            background-color: white;
+                            margin: 0 auto;" />
+
+                            <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp"
+                                   id="imageInput" />
+
+                            <small class="text-muted d-block mt-2">
+                                JPG, JPEG, PNG veya WebP
+                                — Maksimum 5 MB
+                            </small>
+
+                            <span id="imageError" class="text-danger d-block mt-2"></span>
+
+                            <span asp-validation-for="ImageFile" class="text-danger d-block"></span>
+
+                        </div>
 
                     </div>
 
@@ -111,7 +141,7 @@
 
                     </div>
 
-                    <div class="d-flex gap-3">
+                    <div class="d-flex flex-wrap gap-3">
 
                         <button type="submit" class="btn btn-brand">
                             Ürünü Kaydet
@@ -134,5 +164,99 @@
 </div>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const imageInput = document.getElementById("imageInput");
+        const imagePreview = document.getElementById("imagePreview");
+        const imagePlaceholder = document.getElementById("imagePlaceholder");
+        const imageError = document.getElementById("imageError");
+
+        let previewUrl = null;
+
+        function resetPreview() {
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            imagePreview.style.display = "none";
+            imagePreview.removeAttribute("src");
+            imagePlaceholder.style.display = "block";
+        }
+
+        imageInput.addEventListener("change", function () {
+
+            imageError.textContent = "";
+            resetPreview();
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            const allowedExtensions = [
+                "jpg",
+                "jpeg",
+                "png",
+                "webp"
+            ];
+
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
+
+            if (!allowedExtensions.includes(extension) ||
+                (file.type && !allowedTypes.includes(file.type))) {
+
+                imageError.textContent =
+                    "Lütfen JPG, JPEG, PNG veya WebP formatında bir fotoğraf seçiniz.";
+
+                this.value = "";
+                return;
+            }
+
+            if (file.size === 0 ||
+                file.size > 5 * 1024 * 1024) {
+
+                imageError.textContent =
+                    "Fotoğraf boş olmamalı ve 5 MB'ı geçmemelidir.";
+
+                this.value = "";
+                return;
+            }
+
+            previewUrl = URL.createObjectURL(file);
+
+            imagePreview.onload = function () {
+
+                imagePreview.style.display = "block";
+                imagePlaceholder.style.display = "none";
+            };
+
+            imagePreview.onerror = function () {
+
+                imageError.textContent =
+                    "Fotoğraf görüntülenemedi. Başka bir dosya seçiniz.";
+
+                imageInput.value = "";
+                resetPreview();
+            };
+
+            imagePreview.src = previewUrl;
+
+        });
+
+    </script>
 }

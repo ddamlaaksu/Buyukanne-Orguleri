@@ -2,49 +2,309 @@
 
 @{
     ViewData["Title"] = "Ana Sayfa";
+
+    var categories = Model
+        .Select(p => p.CategoryName)
+        .Where(c => !string.IsNullOrWhiteSpace(c))
+        .Distinct()
+        .OrderBy(c => c)
+        .ToList();
 }
 
-<div class="container mt-5">
-    <h1 class="text-center mb-3">Büyükanne Örgüleri</h1>
+<style>
+    .shop-heading {
+        padding: 45px 15px 30px;
+        text-align: center;
+    }
 
-    <p class="text-center mb-5">
-        Sevgiyle örüldü, hiç solmasın diye.
-    </p>
+    .shop-heading h1 {
+        font-family: Georgia, serif;
+        color: #65483e;
+        font-size: clamp(32px, 5vw, 48px);
+        margin-bottom: 15px;
+    }
 
-    <div class="row">
-        @foreach (var product in Model)
+    .shop-heading p {
+        color: #8b7d76;
+        font-size: 17px;
+    }
+
+    .shop-eyebrow {
+        color: #b96f85;
+        font-size: 12px;
+        letter-spacing: 4px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .category-filters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .category-filter {
+        background: white;
+        border: 1px solid #e6c5ce;
+        color: #b96f85;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-size: 14px;
+        transition: all .2s ease;
+    }
+
+    .category-filter:hover,
+    .category-filter.active {
+        background: #d98fa3;
+        border-color: #d98fa3;
+        color: white;
+    }
+
+    .shop-product-card {
+        background: white;
+        border: 1px solid #f1e3df;
+        border-radius: 18px;
+        overflow: hidden;
+        height: 100%;
+    }
+
+    .shop-product-image {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: contain;
+        background: white;
+        padding: 12px;
+        display: block;
+    }
+
+    .shop-product-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .shop-category-name {
+        color: #8b7d76;
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .shop-product-name {
+        font-family: Georgia, serif;
+        font-size: 20px;
+        color: #b96f85;
+        line-height: 1.4;
+        margin-bottom: 15px;
+    }
+
+    .shop-product-price {
+        color: #7d9277;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .shop-stock {
+        font-size: 13px;
+        color: #7d9277;
+        margin-bottom: 18px;
+    }
+
+    .shop-out-of-stock {
+        color: #b96f85;
+    }
+
+    #urunler {
+        scroll-margin-top: 25px;
+    }
+
+    @@media (max-width: 575.98px) {
+        .shop-heading {
+            padding-top: 25px;
+        }
+
+        .category-filter {
+            font-size: 12px;
+            padding: 8px 13px;
+        }
+
+        .shop-product-name {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="container pb-5">
+
+    <div class="shop-heading">
+
+        <div class="shop-eyebrow">
+            ✿ EL EMEĞİ · SEVGİYLE ✿
+        </div>
+
+        <h1>Büyükanne Örgüleri</h1>
+
+        <p>
+            Sevgiyle örüldü, hiç solmasın diye.
+        </p>
+
+    </div>
+
+    <section id="urunler">
+
+        <div class="text-center mb-4">
+
+            <h2 style="font-family:Georgia,serif;color:#65483e;">
+                Koleksiyonumuz
+            </h2>
+
+            <p class="text-muted">
+                Her ilmeğinde sevgi saklı, solmayan çiçekler.
+            </p>
+
+        </div>
+
+        <div class="category-filters">
+
+            <button type="button" class="category-filter active" data-filter="all" aria-pressed="true">
+                Tüm Ürünler
+            </button>
+
+            @foreach (var category in categories)
+            {
+                <button type="button" class="category-filter" data-filter="@category" aria-pressed="false">
+                    @category
+                </button>
+            }
+
+        </div>
+
+        <p id="productCount" class="text-muted text-center mb-4" aria-live="polite">
+            @Model.Count ürün listeleniyor
+        </p>
+
+        @if (Model.Count == 0)
         {
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <img src="@(product.ImageUrl ?? "/images/no-image.png")" class="card-img-top" alt="@product.Name"
-                         style="height: 200px; object-fit: cover;" />
-
-                    <div class="card-body">
-                        <h5 class="card-title">@product.Name</h5>
-
-                        <p class="card-text">
-                            @product.Description
-                        </p>
-
-                        <p class="fw-bold">
-                            @product.Price.ToString("N2") TL
-                        </p>
-
-                        <p class="text-muted">
-                            Kategori: @product.CategoryName
-                        </p>
-
-                        <p class="text-muted">
-                            Stok: @product.Stock
-                        </p>
-
-                        <a asp-controller="Home" asp-action="Details" asp-route-id="@product.Id"
-                           class="btn btn-primary w-100">
-                            Ürünü İncele
-                        </a>
-                    </div>
-                </div>
+            <div class="alert alert-light text-center">
+                Henüz satışa açık ürün bulunmamaktadır.
             </div>
         }
-    </div>
+
+        <div class="row g-4">
+
+            @foreach (var product in Model)
+            {
+                <div class="col-12 col-sm-6 col-lg-4 product-item" data-category="@product.CategoryName">
+
+                    <div class="card shop-product-card shadow-sm">
+
+                        <a asp-controller="Home" asp-action="Details" asp-route-id="@product.Id">
+
+                            <img src="@(string.IsNullOrWhiteSpace(product.ImageUrl)
+                                 ? "/images/no-image.png"
+                                 : product.ImageUrl)" class="shop-product-image" alt="@product.Name" loading="lazy" />
+
+                        </a>
+
+                        <div class="shop-product-body">
+
+                            <div class="shop-category-name">
+                                @product.CategoryName
+                            </div>
+
+                            <h5 class="shop-product-name">
+                                @product.Name
+                            </h5>
+
+                            <div class="mt-auto">
+
+                                <div class="shop-product-price">
+                                    @product.Price.ToString("N2") TL
+                                </div>
+
+                                @if (product.Stock > 0)
+                                {
+                                    <div class="shop-stock">
+                                        ✓ Stokta mevcut
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="shop-stock shop-out-of-stock">
+                                        Şu anda tükendi
+                                    </div>
+                                }
+
+                                <a asp-controller="Home" asp-action="Details" asp-route-id="@product.Id"
+                                   class="btn btn-brand w-100">
+
+                                    Ürünü İncele
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const buttons = document.querySelectorAll(".category-filter");
+            const products = document.querySelectorAll(".product-item");
+            const productCount = document.getElementById("productCount");
+
+            buttons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const selectedCategory = button.dataset.filter;
+
+                    buttons.forEach(function (item) {
+                        item.classList.remove("active");
+                        item.setAttribute("aria-pressed", "false");
+                    });
+
+                    button.classList.add("active");
+                    button.setAttribute("aria-pressed", "true");
+
+                    let visibleCount = 0;
+
+                    products.forEach(function (product) {
+
+                        const matches =
+                            selectedCategory === "all" ||
+                            product.dataset.category === selectedCategory;
+
+                        product.classList.toggle("d-none", !matches);
+
+                        if (matches) {
+                            visibleCount++;
+                        }
+
+                    });
+
+                    productCount.textContent =
+                        visibleCount + " ürün listeleniyor";
+
+                });
+
+            });
+
+        });
+    </script>
+}

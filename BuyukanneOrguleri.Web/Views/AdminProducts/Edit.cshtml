@@ -22,7 +22,8 @@
 
             <div class="card border-0 shadow-sm p-4">
 
-                <form asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <form asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@Model.Id" method="post"
+                      enctype="multipart/form-data">
 
                     <input asp-for="Id" type="hidden" />
 
@@ -33,11 +34,15 @@
                     {
                         <div class="text-center mb-4">
 
-                            <img src="@Model.ImageUrl" alt="@Model.Name"
-                                 style="width:180px;height:180px;object-fit:cover;border-radius:15px;" />
+                            <img src="@Model.ImageUrl" alt="@Model.Name" style="width:220px;
+                            height:280px;
+                            max-width:100%;
+                            object-fit:contain;
+                            background-color:white;
+                            border-radius:15px;" />
 
                             <p class="text-muted mt-2">
-                                Mevcut Ürün Görseli
+                                Mevcut Ürün Fotoğrafı
                             </p>
 
                         </div>
@@ -103,17 +108,66 @@
 
                     </div>
 
-                    <div class="mb-3">
+                    <!-- Yeni fotoğraf yükleme alanı -->
 
-                        <label asp-for="ImageUrl" class="form-label"></label>
+                    <div class="mb-4">
 
-                        <input asp-for="ImageUrl" class="form-control" />
+                        <label asp-for="ImageFile" class="form-label">
+                            Yeni Ürün Fotoğrafı
+                        </label>
 
-                        <small class="text-muted">
-                            Ürün görselinin dosya yolunu değiştirebilirsiniz.
-                        </small>
+                        <div class="border rounded-3 p-4 text-center" style="background-color:#fffaf5;
+                            border-color:#d98fa3 !important;">
 
-                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                            <div id="imagePlaceholder" class="mb-3">
+
+                                <div style="font-size:45px;">
+                                    📷
+                                </div>
+
+                                <p class="text-muted mb-2">
+                                    Yeni bir ürün fotoğrafı seçebilirsiniz.
+                                </p>
+
+                            </div>
+
+                            <div id="previewContainer" style="display:none;">
+
+                                <img id="imagePreview" alt="Yeni ürün fotoğrafı" class="rounded-3 mb-2" style="width:220px;
+                                height:280px;
+                                max-width:100%;
+                                object-fit:contain;
+                                background-color:white;" />
+
+                                <p class="text-muted">
+                                    Yeni Fotoğraf Ön İzlemesi
+                                </p>
+
+                            </div>
+
+                            <input asp-for="ImageFile" type="file" class="form-control" accept=".jpg,.jpeg,.png,.webp"
+                                   id="imageInput" />
+
+                            <small class="text-muted d-block mt-2">
+                                JPG, JPEG, PNG veya WebP
+                                — Maksimum 5 MB
+                            </small>
+
+                            <small class="text-muted d-block mt-2">
+                                Yeni fotoğraf seçmezseniz mevcut
+                                ürün fotoğrafınız korunacaktır.
+                            </small>
+
+                            <span id="imageError" class="text-danger d-block mt-2"></span>
+
+                            <span asp-validation-for="ImageFile" class="text-danger d-block"></span>
+
+                            <button type="button" id="clearImage" class="btn btn-outline-secondary btn-sm mt-3"
+                                    style="display:none;">
+                                Fotoğraf Seçimini Kaldır
+                            </button>
+
+                        </div>
 
                     </div>
 
@@ -125,7 +179,7 @@
 
                     </div>
 
-                    <div class="d-flex gap-3">
+                    <div class="d-flex flex-wrap gap-3">
 
                         <button type="submit" class="btn btn-brand">
                             Değişiklikleri Kaydet
@@ -148,5 +202,114 @@
 </div>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const imageInput = document.getElementById("imageInput");
+        const imagePreview = document.getElementById("imagePreview");
+        const imagePlaceholder = document.getElementById("imagePlaceholder");
+        const previewContainer = document.getElementById("previewContainer");
+        const imageError = document.getElementById("imageError");
+        const clearImage = document.getElementById("clearImage");
+
+        let previewUrl = null;
+
+        function resetPreview() {
+
+            imagePreview.onload = null;
+            imagePreview.onerror = null;
+
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            imagePreview.removeAttribute("src");
+            previewContainer.style.display = "none";
+            imagePlaceholder.style.display = "block";
+            clearImage.style.display = "none";
+        }
+
+        imageInput.addEventListener("change", function () {
+
+            imageError.textContent = "";
+            resetPreview();
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            const allowedExtensions = [
+                "jpg",
+                "jpeg",
+                "png",
+                "webp"
+            ];
+
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
+
+            if (!allowedExtensions.includes(extension) ||
+                (file.type && !allowedTypes.includes(file.type))) {
+
+                imageError.textContent =
+                    "Lütfen JPG, JPEG, PNG veya WebP formatında bir fotoğraf seçiniz.";
+
+                this.value = "";
+                return;
+            }
+
+            if (file.size === 0 ||
+                file.size > 5 * 1024 * 1024) {
+
+                imageError.textContent =
+                    "Fotoğraf boş olmamalı ve 5 MB'ı geçmemelidir.";
+
+                this.value = "";
+                return;
+            }
+
+            previewUrl = URL.createObjectURL(file);
+
+            imagePreview.onload = function () {
+
+                previewContainer.style.display = "block";
+                imagePlaceholder.style.display = "none";
+                clearImage.style.display = "inline-block";
+            };
+
+            imagePreview.onerror = function () {
+
+                imageError.textContent =
+                    "Fotoğraf görüntülenemedi. Başka bir dosya seçiniz.";
+
+                imageInput.value = "";
+                resetPreview();
+            };
+
+            imagePreview.src = previewUrl;
+
+        });
+
+        clearImage.addEventListener("click", function () {
+
+            imageInput.value = "";
+            imageError.textContent = "";
+            resetPreview();
+
+        });
+
+    </script>
 }

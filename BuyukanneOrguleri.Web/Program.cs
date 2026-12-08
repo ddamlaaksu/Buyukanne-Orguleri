@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Localization;
 using System.Globalization;
@@ -63,6 +64,9 @@ if (!app.Environment.IsDevelopment())
 app.UseRequestLocalization();
 
 app.UseHttpsRedirection();
+
+// Sonradan yüklenen ürün fotoğraflarını göster
+app.UseStaticFiles();
 
 app.UseRouting();
 
