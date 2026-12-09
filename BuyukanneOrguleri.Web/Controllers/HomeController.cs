@@ -14,7 +14,7 @@ public class HomeController : Controller
         _httpClientFactory = httpClientFactory;
     }
 
-    // Ana sayfa
+    
     public async Task<IActionResult> Index()
     {
         var client = _httpClientFactory.CreateClient("Api");
@@ -26,7 +26,7 @@ public class HomeController : Controller
         return View(products ?? new List<ProductViewModel>());
     }
 
-    // Ürün detay sayfası
+    
     public async Task<IActionResult> Details(int id)
     {
         var client = _httpClientFactory.CreateClient("Api");
@@ -55,7 +55,7 @@ public class HomeController : Controller
         return View();
     }
 
-    // Gizlilik politikası
+    
     public IActionResult Privacy()
     {
         return View();

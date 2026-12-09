@@ -20,7 +20,7 @@ public class OrdersController : Controller
         _httpClientFactory = httpClientFactory;
     }
 
-    // Sepetteki ürünleri getir
+    
     private List<CartItemViewModel> GetCart()
     {
         var cart = HttpContext.Session.GetString("Cart");
@@ -31,7 +31,7 @@ public class OrdersController : Controller
               ?? new List<CartItemViewModel>();
     }
 
-    // API bağlantısı ve erişim tokenı
+    
     private HttpClient CreateApiClient()
     {
         var client = _httpClientFactory.CreateClient("Api");
@@ -47,7 +47,7 @@ public class OrdersController : Controller
         return client;
     }
 
-    // Oturum süresi dolduğunda
+    
     private async Task<IActionResult> LoginAgain()
     {
         HttpContext.Session.Remove("AccessToken");
@@ -141,7 +141,7 @@ public class OrdersController : Controller
                 }
                 catch (JsonException)
                 {
-                    // Varsayılan hata mesajı kullanılır.
+                    // Varsayılan hata mesajı kullanılır
                 }
             }
 
@@ -150,7 +150,7 @@ public class OrdersController : Controller
             return View(model);
         }
 
-        // Başarılı siparişten sonra sepeti temizle
+        
         HttpContext.Session.Remove("Cart");
 
         TempData["Success"] = "Siparişiniz başarıyla oluşturuldu!";
@@ -158,7 +158,7 @@ public class OrdersController : Controller
         return RedirectToAction(nameof(MyOrders));
     }
 
-    // Müşterinin siparişlerini listele
+    
     [HttpGet]
     public async Task<IActionResult> MyOrders()
     {

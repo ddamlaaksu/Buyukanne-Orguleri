@@ -5,10 +5,10 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// MVC servisleri
+
 builder.Services.AddControllersWithViews();
 
-// Türkçe bölgesel ayarlar
+
 var culture = new CultureInfo("tr-TR");
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
@@ -20,7 +20,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = new[] { culture };
 });
 
-// Session servisleri
+
 builder.Services.AddDistributedMemoryCache();
 
 builder.Services.AddSession(options =>
@@ -30,7 +30,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// Cookie Authentication
+
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -44,7 +44,7 @@ builder.Services.AddAuthentication(
 
 builder.Services.AddAuthorization();
 
-// API ile iletişim kurmak için HttpClient bağlantısı
+
 builder.Services.AddHttpClient("Api", client =>
 {
     client.BaseAddress = new Uri(
@@ -60,20 +60,20 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// Türkçe bölgesel ayarları kullan
+
 app.UseRequestLocalization();
 
 app.UseHttpsRedirection();
 
-// Sonradan yüklenen ürün fotoğraflarını göster
+
 app.UseStaticFiles();
 
 app.UseRouting();
 
-// Session kullanımı
+
 app.UseSession();
 
-// Kimlik doğrulama ve yetkilendirme
+
 app.UseAuthentication();
 app.UseAuthorization();
 

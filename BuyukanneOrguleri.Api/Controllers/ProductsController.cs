@@ -52,7 +52,7 @@ namespace BuyukanneOrguleri.Api.Controllers
             return Ok(products);
         }
 
-        // Müşteriler için ürün detayı
+        // Müşterşler için ürün detayı
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetProductById(int id)
         {
@@ -109,7 +109,7 @@ namespace BuyukanneOrguleri.Api.Controllers
             return Ok(products);
         }
 
-        // ADMIN - ID'ye göre ürün getirme
+        // ADMIN - IDye göre ürün getirme
         [HttpGet("admin/{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> GetAdminProductById(int id)
@@ -231,7 +231,7 @@ namespace BuyukanneOrguleri.Api.Controllers
             });
         }
 
-        // ADMIN - Ürünü satıştan kaldırma (Soft Delete)
+        // ADMIN - Ürünü satıştan kaldırma 
         [HttpDelete("admin/{id:int}")]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteProduct(int id)

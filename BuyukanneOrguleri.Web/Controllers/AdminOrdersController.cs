@@ -45,7 +45,7 @@ namespace BuyukanneOrguleri.Web.Controllers
             return RedirectToAction("Login", "Account");
         }
 
-        // Bütün siparişleri listeleme
+        // Bütün siparilleri listeleme
         [HttpGet]
         public async Task<IActionResult> Index()
         {

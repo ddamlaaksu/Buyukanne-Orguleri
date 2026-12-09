@@ -23,7 +23,7 @@ namespace BuyukanneOrguleri.Data.Context
         {
             base.OnModelCreating(modelBuilder);
 
-            // Fiyat alanlarının hassasiyeti
+            //fiyat ayarları
             modelBuilder.Entity<Product>()
                 .Property(p => p.Price)
                 .HasPrecision(18, 2);
@@ -40,28 +40,28 @@ namespace BuyukanneOrguleri.Data.Context
                 .Property(o => o.TotalPrice)
                 .HasPrecision(18, 2);
 
-            // Sipariş ve sipariş detayları ilişkisi
+            
             modelBuilder.Entity<OrderItem>()
                 .HasOne(o => o.Order)
                 .WithMany(o => o.OrderItems)
                 .HasForeignKey(o => o.OrderId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // Ürün ve sipariş detayları ilişkisi
+            
             modelBuilder.Entity<OrderItem>()
                 .HasOne(o => o.Product)
                 .WithMany()
                 .HasForeignKey(o => o.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Sipariş ve kullanıcı ilişkisi
+            
             modelBuilder.Entity<Order>()
                 .HasOne<Microsoft.AspNetCore.Identity.IdentityUser>()
                 .WithMany()
                 .HasForeignKey(o => o.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Kategoriler için başlangıç verileri
+            
             modelBuilder.Entity<Category>().HasData(
                 new Category
                 {
@@ -86,7 +86,7 @@ namespace BuyukanneOrguleri.Data.Context
                 }
             );
 
-            // Ürünler için başlangıç verileri
+            // Ürünler için başlanguç verilwri
             modelBuilder.Entity<Product>().HasData(
                 new Product
                 {

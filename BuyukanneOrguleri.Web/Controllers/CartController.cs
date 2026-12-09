@@ -15,7 +15,7 @@ public class CartController : Controller
         _httpClientFactory = httpClientFactory;
     }
 
-    // Sepeti Session üzerinden getirme
+    
     private List<CartItemViewModel> GetCart()
     {
         var cart = HttpContext.Session.GetString("Cart");
@@ -26,20 +26,20 @@ public class CartController : Controller
               ?? new List<CartItemViewModel>();
     }
 
-    // Sepeti Session'a kaydetme
+    
     private void SaveCart(List<CartItemViewModel> cart)
     {
         HttpContext.Session.SetString(
             "Cart", JsonSerializer.Serialize(cart));
     }
 
-    // Sepeti görüntüleme
+    // Sepeti görüntüle
     public IActionResult Index()
     {
         return View(GetCart());
     }
 
-    // Sepete ürün ekleme ve adet artırma
+    // Sepete ürün ekleme ve adet arttırma
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(int id)

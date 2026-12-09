@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace BuyukanneOrguleri.Web.ModelBinders
 {
+    //Türkiye fiyat için
     public class TurkishDecimalModelBinder : IModelBinder
     {
         public Task BindModelAsync(

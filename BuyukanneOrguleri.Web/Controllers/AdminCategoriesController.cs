@@ -241,7 +241,7 @@ namespace BuyukanneOrguleri.Web.Controllers
             }
         }
 
-        // Kategoriyi pasife alma
+        // Kategoriyi pasife işlemş için
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete([FromRoute] int id)

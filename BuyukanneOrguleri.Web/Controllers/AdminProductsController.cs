@@ -73,7 +73,7 @@ namespace BuyukanneOrguleri.Web.Controllers
                 categories, "Id", "Name", selectedId);
         }
 
-        // Fotoğraf yükleme
+        
         private async Task<string?> SaveImageAsync(IFormFile? file)
         {
             if (file == null)
@@ -208,7 +208,7 @@ namespace BuyukanneOrguleri.Web.Controllers
             }
         }
 
-        // Başarısız yüklemeleri temizleme
+        
         private void DeleteUploadedImage(string? imageUrl)
         {
             const string prefix = "/uploads/products/";
@@ -458,7 +458,7 @@ namespace BuyukanneOrguleri.Web.Controllers
             }
         }
 
-        // Ürün bilgilerini güncelleme
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(6 * 1024 * 1024)]
@@ -480,7 +480,7 @@ namespace BuyukanneOrguleri.Web.Controllers
 
             try
             {
-                // Mevcut fotoğrafı API üzerinden al
+                
                 var currentResponse = await client.GetAsync(
                     $"api/Products/admin/{id}");
 

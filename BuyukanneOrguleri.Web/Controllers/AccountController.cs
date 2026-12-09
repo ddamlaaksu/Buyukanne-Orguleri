@@ -114,7 +114,7 @@ public class AccountController : Controller
             return View(model);
         }
 
-        // API üzerinden kullanıcı bilgilerini alma
+        
         client.DefaultRequestHeaders.Authorization =
             new AuthenticationHeaderValue(
                 "Bearer", token.AccessToken);
@@ -152,7 +152,7 @@ public class AccountController : Controller
             new Claim(ClaimTypes.Email, user.Email)
         };
 
-        // API tarafından doğrulanan kullanıcı rolleri
+        
         foreach (var role in user.Roles)
         {
             claims.Add(new Claim(ClaimTypes.Role, role));
@@ -164,11 +164,11 @@ public class AccountController : Controller
 
         var principal = new ClaimsPrincipal(identity);
 
-        // Tokenı sunucu tarafında saklama
+        
         HttpContext.Session.SetString(
             "AccessToken", token.AccessToken);
 
-        // Kullanıcı oturumu oluşturma
+        
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme,
             principal,
@@ -182,7 +182,7 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    // Çıkış yapma işlemi
+    
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
@@ -196,21 +196,21 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home");
     }
 
-    // Yetkisiz erişim sayfası
+    //yetkisiz erişim sayfası için
     [HttpGet]
     public IActionResult AccessDenied()
     {
         return View();
     }
 
-    // API token modeli
+    
     private class TokenResponse
     {
         public string AccessToken { get; set; } = string.Empty;
         public int ExpiresIn { get; set; }
     }
 
-    // API kullanıcı bilgileri modeli
+    
     private class UserResponse
     {
         public string Id { get; set; } = string.Empty;

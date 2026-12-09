@@ -8,7 +8,6 @@ using BuyukanneOrguleri.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controller servisleri
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -16,22 +15,20 @@ builder.Services.AddControllers()
             System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
     });
 
-// PostgreSQL bağlantısı
 builder.Services.AddDbContext<BuyukanneDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
 
-// Generic Repository servisi
+
 builder.Services.AddScoped(
     typeof(IGenericRepository<>),
     typeof(GenericRepository<>));
 
-// Business servisleri
+
 builder.Services.AddScoped<IOrderService, OrderService>();
 
-// Identity servisleri
 builder.Services.AddIdentityCore<IdentityUser>(options =>
 {
     options.Password.RequiredLength = 8;
@@ -51,18 +48,18 @@ builder.Services.AddIdentityCore<IdentityUser>(options =>
 .AddSignInManager()
 .AddDefaultTokenProviders();
 
-// Token tabanlı kimlik doğrulama
+
 builder.Services.AddAuthentication(IdentityConstants.BearerScheme)
     .AddBearerToken(IdentityConstants.BearerScheme);
 
 builder.Services.AddAuthorization();
 
-// OpenAPI servisi
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Roller ve yönetici hesabı
+
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider
@@ -88,7 +85,7 @@ using (var scope = app.Services.CreateScope())
         }
     }
 
-    // Yönetici bilgilerini User Secrets üzerinden alma
+   
     var adminEmail = app.Configuration["Admin:Email"];
     var adminPassword = app.Configuration["Admin:Password"];
 
@@ -148,7 +145,6 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Veritabanı bağlantı kontrolü
 app.MapGet("/api/health/database", async (BuyukanneDbContext db) =>
 {
     var canConnect = await db.Database.CanConnectAsync();

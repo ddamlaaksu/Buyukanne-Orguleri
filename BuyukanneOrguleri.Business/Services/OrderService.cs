@@ -16,7 +16,6 @@ namespace BuyukanneOrguleri.Business.Services
             _context = context;
         }
 
-        // Yeni sipariş oluşturma
         public async Task<Order> CreateOrderAsync(
             string userId,
             string fullName,
@@ -34,7 +33,6 @@ namespace BuyukanneOrguleri.Business.Services
                 throw new InvalidOperationException(
                     "Geçersiz ürün veya ürün adedi.");
 
-            // Aynı ürünleri birleştirme
             var groupedItems = items
                 .GroupBy(x => x.ProductId)
                 .Select(g => new
@@ -48,7 +46,6 @@ namespace BuyukanneOrguleri.Business.Services
                 throw new InvalidOperationException(
                     "Bir üründen en fazla 100 adet alınabilir.");
 
-            // Sipariş ve stok işlemlerini güvenli şekilde gerçekleştirme
             await using var transaction =
                 await _context.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable);
@@ -99,10 +96,8 @@ namespace BuyukanneOrguleri.Business.Services
 
                     order.OrderItems.Add(orderItem);
 
-                    // Toplam sipariş tutarı
                     order.TotalAmount += orderItem.TotalPrice;
 
-                    // Stok miktarını azaltma
                     product.Stock -= item.Quantity;
                 }
 
@@ -136,7 +131,6 @@ namespace BuyukanneOrguleri.Business.Services
             }
         }
 
-        // Müşterinin kendi siparişlerini listeleme
         public async Task<List<Order>> GetMyOrdersAsync(
             string userId)
         {
@@ -148,7 +142,6 @@ namespace BuyukanneOrguleri.Business.Services
                 .ToListAsync();
         }
 
-        // Müşterinin kendi sipariş detayını getirme
         public async Task<Order?> GetOrderByIdAsync(
             int orderId,
             string userId)
@@ -161,7 +154,6 @@ namespace BuyukanneOrguleri.Business.Services
                     o.UserId == userId);
         }
 
-        // Yönetici için tüm siparişleri listeleme
         public async Task<List<Order>> GetAllOrdersAsync()
         {
             return await _context.Orders
@@ -171,7 +163,6 @@ namespace BuyukanneOrguleri.Business.Services
                 .ToListAsync();
         }
 
-        // Sipariş durumunu güncelleme
         public async Task<bool> UpdateOrderStatusAsync(
             int orderId,
             string status)
